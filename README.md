@@ -1,114 +1,96 @@
-# BrowserAI - Natural Language Browser Automation
+# BroAI — Natural Language Browser Automation
 
-A powerful AI-driven browser automation tool that lets you control your browser using natural language commands. Built with React, FastAPI, and OpenAI's GPT models.
+AI-powered browser automation: control Playwright with **plain English commands**. FastAPI backend + React frontend with WebSocket streaming, voice input, and live screenshots.
+
+> Previously scaffolded as BrowserAI — repo name: **BroAI**
+
+**Author:** Ali ([@mtx9666](https://github.com/mtx9666))
 
 ## Features
 
-- **Natural Language Commands**: Control your browser with simple English commands
-- **Voice Input**: Speak your commands using built-in speech recognition
-- **Real-time Screenshots**: See what the browser is doing in real-time
-- **Command History**: Track all your commands and their results
-- **WebSocket Support**: Real-time communication between frontend and backend
-- **Multiple Actions**: Navigate, click, type, search, scroll, and more
+- **NLP command parsing** — OpenAI GPT maps natural language → browser actions
+- **Playwright automation** — navigate, click, type, scroll, extract data, screenshot
+- **Real-time UI** — WebSocket updates + command history
+- **Voice input** — browser speech recognition for hands-free control
+- **Safety layer** — confidence threshold, validation, error recovery
 
-## Quick Start
+## Architecture
+
+```
+React UI  ──WebSocket/REST──▶  FastAPI  ──▶  NLPProcessor (GPT)
+                                    │
+                                    └──▶  BrowserController (Playwright)
+```
+
+## Quick start
 
 ### Prerequisites
 
-- Python 3.8+
-- Node.js 16+
+- Python 3.10+
+- Node.js 18+
 - OpenAI API key
 
-### Installation
+### Install
 
-1. **Clone the repository**
 ```bash
-git clone <repository-url>
-cd browserai
-```
+git clone https://github.com/mtx9666/BroAI.git
+cd BroAI
 
-2. **Install Python dependencies**
-```bash
 pip install -r requirements.txt
-```
-
-3. **Install browser dependencies**
-```bash
 playwright install
+
+cd client && npm install && cd ..
 ```
 
-4. **Set up environment variables**
-```bash
-cp .env.example .env
-# Edit .env and add your OpenAI API key
+Create `.env`:
+
+```
+OPENAI_API_KEY=sk-...
 ```
 
-5. **Install React dependencies**
-```bash
-cd client
-npm install
-cd ..
-```
+### Run
 
-### Running the Application
+Terminal 1 — backend:
 
-1. **Start the backend server**
 ```bash
 python main.py
 ```
 
-2. **Start the React frontend** (in a new terminal)
+Terminal 2 — frontend:
+
 ```bash
-cd client
-npm start
+cd client && npm start
 ```
 
-3. **Open your browser** and go to `http://localhost:3000`
+Open [http://localhost:3000](http://localhost:3000)
 
-## Usage
+## Example commands
 
-### Example Commands
-
-- "Go to google.com"
-- "Search for best restaurants near me"
-- "Click the search button"
-- "Type hello world in the text box"
+- "Go to github.com/mtx9666"
+- "Search for Python data analytics jobs"
+- "Click the first result"
 - "Take a screenshot"
-- "Scroll down the page"
 - "Extract the page title"
 
-### Voice Commands
+## API
 
-Click the microphone button to use voice input. Make sure your browser allows microphone access.
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/execute` | POST | Run a natural-language command |
+| `/api/status` | GET | Browser & connection status |
+| `/ws` | WebSocket | Real-time command streaming |
 
-## API Endpoints
+## Tech stack
 
-- `POST /api/execute` - Execute a natural language command
-- `GET /api/status` - Get browser and connection status
-- `WebSocket /ws` - Real-time command execution
+Python · FastAPI · Playwright · OpenAI GPT · React · WebSockets
 
-## Architecture
+## What this demonstrates
 
-- **Frontend**: React with Framer Motion animations
-- **Backend**: FastAPI with async support
-- **Browser Automation**: Playwright for reliable browser control
-- **NLP Processing**: OpenAI GPT-3.5-turbo for command understanding
-- **Real-time Communication**: WebSocket for instant feedback
-
-## Safety Features
-
-- Command validation and sanitization
-- Confirmation for destructive actions
-- Error handling and user feedback
-- Secure API key management
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+- LLM intent parsing → structured action plans
+- Async browser automation at scale
+- Full-stack real-time architecture
+- Production-style error handling & UX feedback
 
 ## License
 
-MIT License - see LICENSE file for details
+MIT
